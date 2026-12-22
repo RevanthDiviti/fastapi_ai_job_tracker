@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:18-trixie
+    # environment:
+    #   POSTGRES_USER: jobtracker
+    #   POSTGRES_PASSWORD: Divija@3103
+    #   POSTGRES_DB: jobtracker_db
+    env_file:
+      - ./backed/.env    #To get the details from the "compose.yaml" file.
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:
+
+
+#Docker related file
